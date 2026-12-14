@@ -1,0 +1,9 @@
+# Competition data and generated outputs should not be committed.
+data/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

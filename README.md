@@ -18,13 +18,13 @@ MAE is measured in career snaps. The outcome is cumulative career-to-date snaps,
 
 ## Data and method
 
-The local analysis uses the Kaggle Big Data Bowl 2027 files `combine_tracking.csv`, `combine_results.csv`, `players.csv`, and `player_career_successes.csv`. Raw competition data, processed Parquet tables, and generated outputs are not published. The larger game-tracking and play files are not currently joined to the analysis.
+The analysis uses the Kaggle Big Data Bowl 2027 files `combine_tracking.csv`, `combine_results.csv`, `players.csv`, and `player_career_successes.csv`. Raw competition data, processed Parquet tables, and generated outputs are not published. The larger game-tracking and play files are not currently joined to the analysis.
 
 For each player, drill, and attempt, the feature pipeline summarizes speed, acceleration, recorded distance, x-y path length, duration, and frame count; attempt-level summaries are aggregated by player and drill. The baseline uses combine measurements and position. The augmented Ridge model adds the tracking features. Validation holds out each draft class in turn.
 
 ## Reproduce locally
 
-The public repository currently contains this README; the source code and notebooks remain in the local project directory. To reproduce the analysis, use the complete project source and download the competition files from Kaggle into `data/raw/`. Do not commit competition data.
+To reproduce the analysis, clone this repository, download the competition files from Kaggle into `data/raw/`, and leave the raw files unchanged. The `.gitignore` excludes competition data and generated outputs; do not force-add them.
 
 ```bash
 python3 -m venv .venv
@@ -34,4 +34,4 @@ python -m pip install -r requirements.txt
 
 In VS Code, select `.venv/bin/python` and the `Python (BDB 2027 Combine Signatures)` notebook kernel, then run notebooks `01_explore_traces.ipynb` through `04_flags_and_cases.ipynb` in order. Notebook 03 writes `data/processed/player_features.parquet` and `data/processed/modeling_table.parquet`.
 
-The exploratory scouting flags are model-disagreement prompts, not player recommendations. They have not been validated on a future draft class. See `writeup/link_to_doc.txt` for the detailed draft, results, and limitations.
+The exploratory scouting flags are model-disagreement prompts, not player recommendations. They have not been validated on a future draft class.
