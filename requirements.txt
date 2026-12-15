@@ -1,7 +1,9 @@
 pandas
 numpy
 scipy
-scikit-learn
+scikit-learn==1.10.0
 matplotlib
 pyarrow
 ipykernel
+gunicorn
+joblib

@@ -6,6 +6,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
+EXTERNAL_DIR = DATA_DIR / "external"
 PROCESSED_DIR = DATA_DIR / "processed"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 TABLES_DIR = OUTPUTS_DIR / "tables"
@@ -20,7 +21,14 @@ RAW_DATA_FILES = {
 PROCESSED_DATA_FILES = {
     "player_features": "player_features.parquet",
     "modeling_table": "modeling_table.parquet",
+    "first_season_modeling_table": "first_season_snap_modeling_table.parquet",
+    "historical_first_season_modeling_table": "historical_first_season_modeling_table.parquet",
 }
+FIRST_SEASON_SNAP_TARGET_COLUMN = "first_season_snaps"
+NFLVERSE_PLAYERS_FILE = "nflverse_players.csv"
+NFLVERSE_COMBINE_FILE = "nflverse_combine.csv"
+NFLVERSE_SNAP_COUNTS_FILE_TEMPLATE = "nflverse_snap_counts_{year}.csv"
+NFLVERSE_DEPTH_CHARTS_FILE_TEMPLATE = "nflverse_depth_charts_{year}.csv"
 
 DRAFT_YEAR_COLUMN = "draft_year"
 PLAYER_ID_COLUMN = "nfl_id"

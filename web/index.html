@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101629">
+  <title>SnapForecast — NFL player projection</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c9f277'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='25' fill='%23172020'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span>snap<span class="brand-accent">forecast</span></span></a>
+    <span class="top-note"><span class="status-dot"></span> PLAYER PROJECTION LAB</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow">NFL · FIRST SEASON · OPPORTUNITY MODEL</div>
+      <h1>Find the next<br><span>snap leader.</span></h1>
+      <p>Build a player profile and estimate their regular-season snaps using historical combine, draft, and team opportunity data.</p>
+      <div class="intro-stats"><div><b>13</b><small>draft classes</small></div><i></i><div><b>5</b><small>position models</small></div><i></i><div><b>MAE</b><small>selection metric</small></div></div>
+      <div class="note-card"><span class="note-icon">✦</span><p><strong>Inputs are ranked by model importance.</strong><br>Enter at least one known detail to personalize the estimate. Blank fields use typical values from the historical training group.</p></div>
+    </section>
+    <section class="form-card">
+      <div class="form-heading"><div><span class="step-label">PLAYER PROFILE</span><h2>Set the details</h2></div><span class="profile-icon">✚</span></div>
+      <form id="prediction-form">
+        <label class="position-label" for="position">Combine position</label>
+        <select id="position" name="combine_position" class="position-select" required>
+          <option value="DB">Defensive back</option><option value="DL">Defensive line</option><option value="OL">Offensive line</option><option value="TE">Tight end</option><option value="WR">Wide receiver</option>
+        </select>
+        <div class="input-heading"><span>MODEL INPUTS</span><span id="feature-count"></span></div>
+        <p class="importance-help">Ordered by relative influence in this position model.</p>
+        <div id="feature-list" class="feature-grid"></div>
+        <p id="input-status" class="input-status" aria-live="polite"></p>
+        <div class="model-note" id="model-note"></div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button class="submit-button" type="submit"><span>Estimate first-season snaps</span><span class="button-arrow">↗</span></button>
+        <p class="fine-print">Estimates are informational and reflect historical patterns. Actual snaps depend on health, coaching, and roster changes.</p>
+      </form>
+    </section>
+    <section id="result" class="result-card" aria-live="polite" hidden>
+      <div class="result-top"><span class="step-label">MODEL ESTIMATE</span><button id="reset" type="button" aria-label="Clear prediction">×</button></div>
+      <div class="result-number"><span id="prediction">—</span><small>snaps</small></div>
+      <p id="result-caption">Projected regular-season snaps in the player’s first season.</p>
+      <div class="result-meta"><span>Position model <b id="result-model"></b></span><span>Historical MAE <b id="result-mae"></b></span><span>Inputs supplied <b id="result-inputs"></b></span></div>
+      <p class="uncertainty-copy">MAE is the average absolute error in historical validation, not a prediction interval. Individual outcomes can vary substantially.</p>
+    </section>
+  </main>
+  <footer><span>SNAPFORECAST</span><span>Built from historical NFL combine and snap data</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
