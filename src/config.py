@@ -1,4 +1,4 @@
-"""Column, path, drill, and outcome definitions for the BDB 2027 data."""
+"""Column, path, drill, and outcome definitions for NFL Big Data Bowl 2027."""
 
 from pathlib import Path
 

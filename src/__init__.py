@@ -1,1 +1,1 @@
-"""Analysis code for the BDB 2027 combine-signatures project."""
+"""Analysis code for NFL Big Data Bowl 2027."""

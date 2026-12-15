@@ -1,4 +1,4 @@
-# BDB 2027: Combine Signatures
+# NFL Big Data Bowl 2027
 
 An exploratory study of whether NFL Combine drill-tracking features add predictive information about players' career-to-date NFL snaps beyond conventional combine measurements.
 
@@ -71,7 +71,7 @@ for year in {2013..2022}; do curl -fL "https://github.com/nflverse/nflverse-data
 curl -fL https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2025.csv -o data/external/nflverse_depth_charts_2025.csv
 ```
 
-In VS Code, select `.venv/bin/python` and the `Python (BDB 2027 Combine Signatures)` notebook kernel, then run notebooks `01_explore_traces.ipynb` through `04_flags_and_cases.ipynb` in order. Notebook 03 writes the player features, career-outcome modeling table, and `data/processed/first_season_snap_modeling_table.parquet`.
+In VS Code, select `.venv/bin/python` and the `Python (NFL Big Data Bowl 2027)` notebook kernel, then run notebooks `01_explore_traces.ipynb` through `04_flags_and_cases.ipynb` in order. Notebook 03 writes the player features, career-outcome modeling table, and `data/processed/first_season_snap_modeling_table.parquet`.
 
 The exploratory scouting flags are model-disagreement prompts, not player recommendations. They have not been validated on a future draft class.
 

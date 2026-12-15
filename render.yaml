@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bdb2027-snapforecast
+    name: nfl-big-data-bowl-2027
     runtime: python
     buildCommand: python -m pip install -r requirements.txt
     startCommand: python -m gunicorn src.prediction_app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180
